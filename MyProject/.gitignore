@@ -1,10 +1,10 @@
 ﻿# Visual Studio
-.vs /
+.vs/
 *.suo
 *.user
 *.userosscache
 *.sln.docstates
 
 # Build folders
-bin /
-obj /
+bin/
+obj/
