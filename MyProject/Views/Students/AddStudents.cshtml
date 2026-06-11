@@ -1,0 +1,31 @@
+﻿@model Student
+@{
+    Layout = "_Layout";
+
+}
+
+<form asp-action="AddStudents">
+    
+    <input asp-for="Id" placeholder="Student ID" />
+    <br />
+    <span class="text-danger" asp-validation-for="Id"></span>
+    <br />
+    <input asp-for="Name" placeholder="Name" />
+    <br />
+    <span class="text-danger" asp-validation-for="Name"></span>
+    <br />
+    <input asp-for="Email" placeholder="Email" />
+    <br />
+    <span class="text-danger" asp-validation-for="Email"></span>
+    <br />
+    <input asp-for="Age" placeholder="Age" />
+    <br />
+    <span class="text-danger" asp-validation-for="Age"></span>
+    <br />
+    <input class="btn btn-primary" type="submit" name="name" value="Create" />
+</form>
+
+@if(ViewBag.Message != null)
+{
+    <p class="text-success">@ViewBag.Message</p>
+}
