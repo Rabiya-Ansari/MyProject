@@ -40,8 +40,53 @@ namespace MyProject.Controllers
             return View();
         }
 
- 
+        [HttpGet]
+        public IActionResult Create()
+        {
+            return View();
+        }
 
-        
+        [HttpPost]
+        public IActionResult Create(Student std)
+        {
+           if(ModelState.IsValid)
+            {
+                _context.Students.Add(std);
+                _context.SaveChanges();
+                return RedirectToAction("Index");
+            }
+            return View();
+
+        }
+
+
+        [HttpGet]
+        public IActionResult Edit(int id)
+        {
+            var std = _context.Students.FirstOrDefault(s => s.Id == id);
+            if (std == null)
+            {
+                return NotFound();
+            }
+            return View(std);
+        }
+
+        [HttpPost]
+        public IActionResult Edit(Student std)
+        {
+            if (ModelState.IsValid)
+            {
+                _context.Students.Update(std);
+                _context.SaveChanges();
+                return RedirectToAction("Index");
+
+            }
+            return View();
+
+        }
+
+
+
+
     }
 }

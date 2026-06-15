@@ -10,5 +10,6 @@ namespace MyProject.Data
         }
 
         public DbSet<Student> Students { get; set; }
+       
     }
 }
