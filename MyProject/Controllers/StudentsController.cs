@@ -82,11 +82,17 @@ namespace MyProject.Controllers
 
             }
             return View();
-
         }
 
-
-
-
-    }
-}
+        public IActionResult Delete(int id)
+        {
+            var std = _context.Students.FirstOrDefault(s => s.Id == id);
+            if (std == null)
+            {
+                return NotFound();
+            }
+            _context.Students.Remove(std);
+            _context.SaveChanges();
+            return RedirectToAction("Index");
+        }
+}}
